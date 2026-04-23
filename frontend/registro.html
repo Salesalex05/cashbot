@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>CashBot - Registro</title>
+<link rel="stylesheet" href="style.css">
+<style>
+
+body{
+
+font-family:Arial;
+background:#0f172a;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+
+}
+
+.container{
+
+ background:white;
+    padding:40px;
+    width:350px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+}
+}
+
+input{
+
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:5px;
+
+}
+
+button{
+
+width:100%;
+padding:10px;
+background:#22c55e;
+border:none;
+color:white;
+font-weight:bold;
+cursor:pointer;
+
+}
+
+a{
+color:#38bdf8;
+text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Criar Conta</h2>
+
+<form id="registroForm">
+
+<input type="text" id="nome" placeholder="Nome" required>
+
+<input type="email" id="email" placeholder="Email" required>
+
+<input type="password" id="senha" placeholder="Senha" required>
+
+<button type="submit">Registrar</button>
+
+</form>
+
+<p>Já tem conta?</p>
+
+<a href="index.html">Voltar para login</a>
+
+</div>
+
+<script>
+
+const form = document.getElementById("registroForm")
+
+form.addEventListener("submit", async function(e){
+
+e.preventDefault()
+
+const usuario = {
+nome: document.getElementById("nome").value,
+email: document.getElementById("email").value,
+senha: document.getElementById("senha").value
+}
+
+try{
+
+const resposta = await fetch("http://localhost:3000/usuarios/registro",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify(usuario)
+
+})
+
+const dados = await resposta.json()
+
+if(resposta.ok){
+
+alert("Conta criada com sucesso!")
+window.location.href = "index.html"
+
+}else{
+
+alert(dados.erro)
+
+}
+
+}catch{
+
+alert("Erro ao conectar com servidor")
+
+}
+
+})
+</script>
+<script src="registro.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Planejamento Financeiro</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#121212;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:#1e1e1e;
+padding:30px;
+border-radius:10px;
+width:350px;
+}
+
+input,select,button{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:5px;
+border:none;
+}
+
+button{
+background:#4CAF50;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Planejamento Financeiro</h2>
+
+<form id="formFinanceiro">
+
+<input type="text" placeholder="Seu nome" id="nome" required>
+
+<input type="number" placeholder="Salário mensal" id="salario" required>
+
+<input type="number" placeholder="Gastos fixos mensais (em reais)" id="gastosFixos" required>
+
+<input type="text" placeholder="Seu objetivo (ex: comprar carro)" id="objetivo">
+
+<input type="number" placeholder="Valor do objetivo" id="valorObjetivo">
+
+<button type="submit">Analisar</button>
+
+</form>
+
+
+</div>
+
+<script src="formulario.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="UTF-8">
+<title>Resultado Financeiro</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+display:flex;
+justify-content:center;
+padding:40px;
+}
+
+.container{
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+width:600px;
+}
+
+.card{
+background:#334155;
+padding:15px;
+margin-top:15px;
+border-radius:8px;
+}
+
+canvas{
+margin-top:20px;
+}
+
+button{
+margin-top:20px;
+padding:10px;
+width:100%;
+border:none;
+background:#22c55e;
+color:white;
+border-radius:5px;
+font-weight:bold;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Resultado Financeiro</h2>
+
+<div id="resumo"></div>
+
+<canvas id="grafico"></canvas>
+
+<div class="card">
+<h3>Recomendação da IA</h3>
+<p id="recomendacao"></p>
+</div>
+
+<button onclick="irDashboard()">Abrir Dashboard</button>
+
+</div>
+
+<script src="resultado.js"></script>
+
+</body>
+</html>
